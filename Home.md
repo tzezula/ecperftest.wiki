@@ -1,1 +1,1 @@
-Welcome to the ecperftest wiki!
+Performance measurement of JavaScript parsing using [ECMA6 Antlr grammar](https://github.com/tzezula/ecperftest/blob/master/JsParsePerfTest/src/main/antlr4/ECMAScript6.g4) generated parser and [OpenJDK Nashorn](http://openjdk.java.net/projects/nashorn/).
