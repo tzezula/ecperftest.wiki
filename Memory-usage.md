@@ -1,2 +1,8 @@
-The memory consumption while parsing node.js sources
-![Memory Histogram](https://raw.githubusercontent.com/wiki/tzezula/ecperftest/images/memory_histogram.png)
+### Memory consumption
+The Memory consumption while parsing 5548 JavaScript files, 491846 lines (node.js modules).
+
+Classes Histogram
+![Class Histogram](https://raw.githubusercontent.com/wiki/tzezula/ecperftest/images/memory_histogram.png)
+
+Garbage Collector Activity
+![GC Activity](https://raw.githubusercontent.com/wiki/tzezula/ecperftest/images/memory_gc_activity.png)
