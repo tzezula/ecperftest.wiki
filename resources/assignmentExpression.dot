@@ -1,0 +1,55 @@
+digraph AssignmentExpression {
+  assignmentExpression -> leftHandSideExpression;
+  assignmentExpression -> conditionalExpression;
+  assignmentExpression -> arrowFunction;
+  assignmentExpression -> "YIELD ('*'?assignmentExpression)?"
+
+  conditionalExpression -> binaryExpression;
+  
+  binaryExpression ->  binaryExpression;
+  binaryExpression ->  unaryExpression;
+  
+  unaryExpression -> postfixExpression;
+  unaryExpression -> "(DEL|VOID|TYPEOF|'++'|'--'|'+'|'-'|'~'|'!') unaryExpression";
+  
+  postfixExpression -> leftHandSideExpression;
+
+  arrowFunction -> arrowParameters;
+  
+  arrowParameters -> IDENT;
+  arrowParameters -> assignmentPattern;
+  arrowParameters -> coverParenthesizedExpressionAndArrowParameterList;
+  
+  assignmentPattern -> objectLiteral;
+  assignmentPattern -> arrayLiteral;
+  
+  coverParenthesizedExpressionAndArrowParameterList ->"'(' expressionSequence ')'";
+
+  leftHandSideExpression -> "SUPER arguments";
+  leftHandSideExpression -> "NEW+ memberExpression";
+  leftHandSideExpression -> memberExpression;
+
+  memberExpression -> memberExpression;
+  memberExpression -> "NEW '.' IDENT";
+  memberExpression -> "NEW memberExpression";
+  memberExpression -> "SUPER '['"
+  memberExpression -> "SUPER '.' IDENT"
+  memberExpression -> primaryExpression;
+
+  primaryExpression -> THIS;
+  primaryExpression -> IDENT;
+  primaryExpression -> arrayLiteral;
+  primaryExpression -> objectLiteral;
+  primaryExpression -> literal;
+  primaryExpression -> functionDeclaration;
+  primaryExpression -> classDeclaration;
+  primaryExpression -> generatorDeclaration;
+  primaryExpression -> regularExpressionLiteral;
+  primaryExpression -> templateLiteral;
+  primaryExpression -> coverParenthesizedExpressionAndArrowParameterList;
+
+  literal -> NULL;
+  literal -> STRING;
+  literal -> NUMBER;
+  literal -> BOOLEAN;
+}
