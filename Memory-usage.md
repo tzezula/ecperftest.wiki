@@ -1,5 +1,5 @@
 ### Memory consumption
-The Memory consumption while parsing 5548 JavaScript files, 491846 lines (node.js modules).
+The Memory consumption of Antlr parser while parsing 5548 JavaScript files, 491846 lines (node.js modules).
 
 Classes Histogram
 ![Class Histogram](https://raw.githubusercontent.com/wiki/tzezula/ecperftest/images/memory_histogram.png)
