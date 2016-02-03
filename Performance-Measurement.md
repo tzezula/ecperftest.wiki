@@ -1,5 +1,5 @@
 ##Performance measurement
-Time needed to parse files in testFiles, 20 JavaScript files having approximately 14,000 lines.
+Time needed to parse files in testFiles folder, 20 JavaScript files having approximately 14,000 lines.
 
 ### Nashorn
 
@@ -18,3 +18,16 @@ Time needed to parse files in testFiles, 20 JavaScript files having approximatel
 |**Avg** |      **262**|
 
 ### Antlr Grammar
+|Run |Time (ms)|
+|:--:|--------:|
+|1   |    13035|
+|2   |      272|
+|3   |      243|
+|4   |      360|
+|5   |      223|
+|6   |      219|
+|7   |      221|
+|8   |      203|
+|9   |      205|
+|10  |      182|
+|**Avg** |**1516**|
