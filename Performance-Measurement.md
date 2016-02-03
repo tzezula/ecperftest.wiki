@@ -32,5 +32,5 @@ Time needed to parse files in testFiles folder, 20 JavaScript files having appro
 |10  |      182|
 |**Avg** |**1516**|
 
-The slowness of the first run is caused by a need to build huge DFAs for highly ambiguous grammar. For example the DFA for an [assignmentExpression](https://github.com/tzezula/ecperftest/blob/memory/JsParsePerfTest/src/main/antlr4/ECMAScript6.g4#L419) has 1,210,870 ATNConfig instances after parsing the files in the testFiles folder. The rule ambiguity is seen on the following picture.
+The slowness of the first run is caused by a need to build huge DFAs for highly ambiguous grammar. For example the DFA for an [assignmentExpression](https://github.com/tzezula/ecperftest/blob/memory/JsParsePerfTest/src/main/antlr4/ECMAScript6.g4#L419) has 1,210,870 ATNConfig instances after parsing the files in the testFiles folder. The rule ambiguity for `objectLiteral`, `arrayLiteral`, `IDENTIFIER`, `leftHandSideExpression` and `coverParenthesizedExpressionAndArrowParameterListis` can be seen on the following diagram of reachable parse trees.
 ![assignmentExpression](https://raw.githubusercontent.com/wiki/tzezula/ecperftest/images/assignmentExpression.png)
