@@ -1,0 +1,130 @@
+digraph program {
+
+  program -> sourceElements;
+
+  sourceElements -> sourceElement;
+
+  sourceElement -> statement;
+  sourceElement -> declaration;
+  sourceElement -> importDeclaration;
+  sourceElement -> exportDeclaration;
+
+  importDeclaration -> KW_IMPORT;
+
+  exportDeclaration -> KW_EXPORT;
+
+  declaration -> hoistableDeclaration;
+  declaration -> classDeclaration;
+  declaration -> lexicalDeclaration;
+
+  hoistableDeclaration -> functionDeclaration;
+  hoistableDeclaration -> generatorDeclaration;
+
+  lexicalDeclaration -> letOrConst;
+
+  letOrConst -> KW_LET;
+  letOrConst -> KW_CONST;
+
+  statement -> block;
+  statement -> variableStatement;
+  statement -> emptyStatement;
+  statement -> expressionStatement;
+  statement -> ifStatement;
+  statement -> iterationStatement;
+  statement -> switchStatement;
+  statement -> continueStatement;
+  statement -> breakStatement;
+  statement -> returnStatement;
+  statement -> withStatement;
+  statement -> labelledStatement;
+  statement -> throwStatement;
+  statement -> tryStatement;
+  statement -> debuggerStatement;
+
+  block -> "'{' statementList? '}'";
+
+  emptyStatement -> "';'";
+
+  variableStatement -> KV_VAR;
+
+  expressionStatement -> expressionSequence;
+  expressionSequence -> assignmentExpression;
+
+  ifStatement -> KEYWORD_IF;
+
+  iterationStatement -> KW_DO;
+  iterationStatement -> KW_WHILE;
+  iterationStatement -> KW_FOR;
+
+  switchStatement -> KW_SWITCH;
+
+  continueStatement -> KW_CONTINUE;
+
+  breakStatement -> KW_BREAK;
+
+  returnStatement -> KW_RETURN;
+
+  withStatement -> KW_WITH;
+
+  labelledStatement -> "IDENT ':'";
+
+  throwStatement -> KW_THROW;
+
+  tryStatement -> KW_TRY;
+
+  debuggerStatement -> KW_DEBUGGER;
+
+  assignmentExpression -> leftHandSideExpression;
+  assignmentExpression -> conditionalExpression;
+  assignmentExpression -> arrowFunction;
+  assignmentExpression -> "YIELD ('*'?assignmentExpression)?"
+
+  conditionalExpression -> binaryExpression;
+  
+  binaryExpression ->  binaryExpression;
+  binaryExpression ->  unaryExpression;
+  
+  unaryExpression -> postfixExpression;
+  unaryExpression -> "(DEL|VOID|TYPEOF|'++'|'--'|'+'|'-'|'~'|'!') unaryExpression";
+  
+  postfixExpression -> leftHandSideExpression;
+
+  arrowFunction -> arrowParameters;
+  
+  arrowParameters -> IDENT;
+  arrowParameters -> assignmentPattern;
+  arrowParameters -> coverParenthesizedExpressionAndArrowParameterList;
+  
+  assignmentPattern -> objectLiteral;
+  assignmentPattern -> arrayLiteral;
+  
+  coverParenthesizedExpressionAndArrowParameterList ->"'(' expressionSequence ')'";
+
+  leftHandSideExpression -> "SUPER arguments";
+  leftHandSideExpression -> "NEW+ memberExpression";
+  leftHandSideExpression -> memberExpression;
+
+  memberExpression -> memberExpression;
+  memberExpression -> "NEW '.' IDENT";
+  memberExpression -> "NEW memberExpression";
+  memberExpression -> "SUPER '['"
+  memberExpression -> "SUPER '.' IDENT"
+  memberExpression -> primaryExpression;
+
+  primaryExpression -> THIS;
+  primaryExpression -> IDENT;
+  primaryExpression -> arrayLiteral;
+  primaryExpression -> objectLiteral;
+  primaryExpression -> literal;
+  primaryExpression -> functionDeclaration;
+  primaryExpression -> classDeclaration;
+  primaryExpression -> generatorDeclaration;
+  primaryExpression -> regularExpressionLiteral;
+  primaryExpression -> templateLiteral;
+  primaryExpression -> coverParenthesizedExpressionAndArrowParameterList;
+
+  literal -> NULL;
+  literal -> STRING;
+  literal -> NUMBER;
+  literal -> BOOLEAN;
+}
