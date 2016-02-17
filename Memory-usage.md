@@ -6,3 +6,7 @@ Classes Histogram
 
 Garbage Collector Activity
 ![GC Activity](https://raw.githubusercontent.com/wiki/tzezula/ecperftest/images/memory_gc_activity.png)
+
+
+###Antlr Grammar derivation tree prefix graph
+![Derivation Tree Prefix Graph](https://raw.githubusercontent.com/wiki/tzezula/ecperftest/images/grammar_memory.png)
